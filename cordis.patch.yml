@@ -1,0 +1,3 @@
+- insert:
+    - id: dynamic-subagent-model
+      name: 'dsh-dynamic-subagent-model'
