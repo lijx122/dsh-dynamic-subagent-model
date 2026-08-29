@@ -17,7 +17,9 @@
 }
 ```
 
-`provider` 和 `model` 会直接组成本次 child 的 `agentOptions`，不会读取或修改父会话模型。已创建的 continuable child 后续仍使用创建时的模型。
+`provider` 和 `model` 会直接组成本次 child 的 `agentOptions`，不会读取或修改父会话模型。已创建的 continuable child 后续仍使用创建时的模型。`max_tokens` 只控制本次 activation 的输出预算，不作为 continuable child 的持久化模型配置保存；后续继续或冷恢复不保证沿用它。
+
+后台 one-shot 任务由 DSH jobs 管理，使用 `job_output` 收集、`job_kill` 取消；后台任务创建成功后不再受原 tool call 的取消信号管理，这是 DSH 原生后台 subagent 的生命周期约定。
 
 ## 安装
 
